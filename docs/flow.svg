@@ -57,8 +57,8 @@
 <rect x="16" y="487" width="448" height="107" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
 <text x="28" y="506.96" font-size="11" fill="#56657a" font-weight="600">Candidate discovery</text>
 <text x="28" y="529.04" font-size="14" fill="#202c3a" font-weight="600">Select variant candidates</text>
-<text x="28" y="549.32" font-size="12" fill="#56657a">Require 2 supports; SNV/indel fractions: Illumina 0.10/0.06, HiFi</text>
-<text x="28" y="564.32" font-size="12" fill="#56657a">0.12/0.12, ONT 0.15/0.20.</text>
+<text x="28" y="549.32" font-size="12" fill="#56657a">Require 2 supporting reads; SNV/indel fractions: Illumina 0.10/0.06,</text>
+<text x="28" y="564.32" font-size="12" fill="#56657a">HiFi 0.12/0.12, ONT 0.15/0.20.</text>
 <text x="28" y="578.96" font-size="11" fill="#56657a">Drops: indels &gt;150 bp; weak support</text>
 </g>
 <g data-stage="snv_likelihood">
@@ -74,8 +74,8 @@
 <text x="260" y="637.96" font-size="11" fill="#56657a" font-weight="600">If indel clusters</text>
 <text x="260" y="660.04" font-size="14" fill="#202c3a" font-weight="600">Build local haplotypes</text>
 <text x="260" y="680.32" font-size="12" fill="#56657a">Join indels and SNVs within</text>
-<text x="260" y="695.32" font-size="12" fill="#56657a">15 bp; build single and</text>
-<text x="260" y="710.32" font-size="12" fill="#56657a">read-supported edit haplotypes.</text>
+<text x="260" y="695.32" font-size="12" fill="#56657a">15 bp; build single-edit and</text>
+<text x="260" y="710.32" font-size="12" fill="#56657a">read-supported haplotypes.</text>
 <text x="260" y="724.96" font-size="11" fill="#56657a">Drops: overlapping edit sets</text>
 </g>
 <g data-stage="snv_genotype">
@@ -89,15 +89,15 @@
 <rect x="16" y="877" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
 <text x="28" y="896.96" font-size="11" fill="#56657a" font-weight="600">Variant filtering · If isolated SNVs</text>
 <text x="28" y="919.04" font-size="14" fill="#202c3a" font-weight="600">Screen SNV calls</text>
-<text x="28" y="939.32" font-size="12" fill="#56657a">Omit below depth-based QUAL 5–20; flag mapping, strand,</text>
+<text x="28" y="939.32" font-size="12" fill="#56657a">Omit calls below depth-based QUAL 5–20; flag mapping, strand,</text>
 <text x="28" y="954.32" font-size="12" fill="#56657a">base-quality and balance failures.</text>
 </g>
 <g data-stage="phase">
 <rect x="16" y="990" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
 <text x="28" y="1009.96" font-size="11" fill="#56657a" font-weight="600">Phasing · If long reads have markers</text>
 <text x="28" y="1032.04" font-size="14" fill="#202c3a" font-weight="600">Phase reads and recall SNVs</text>
-<text x="28" y="1052.32" font-size="12" fill="#56657a">Link passing markers with GQ ≥20; use read block weights to recall</text>
-<text x="28" y="1067.32" font-size="12" fill="#56657a">SNVs and score haplotype pairs.</text>
+<text x="28" y="1052.32" font-size="12" fill="#56657a">Link passing markers with GQ ≥20; weight reads within phase blocks</text>
+<text x="28" y="1067.32" font-size="12" fill="#56657a">to recall SNVs and score haplotype pairs.</text>
 </g>
 <g data-stage="hap_likelihood">
 <rect x="16" y="1103" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>

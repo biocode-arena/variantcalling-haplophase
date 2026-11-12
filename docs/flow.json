@@ -399,7 +399,7 @@
     {
       "id": "candidates",
       "title": "Select variant candidates",
-      "detail": "Require 2 supports; SNV/indel fractions: Illumina 0.10/0.06, HiFi 0.12/0.12, ONT 0.15/0.20.",
+      "detail": "Require 2 supporting reads; SNV/indel fractions: Illumina 0.10/0.06, HiFi 0.12/0.12, ONT 0.15/0.20.",
       "methods": [
         "candidate_discovery/pileup_thresholds/allele_count_and_fraction_threshold"
       ],
@@ -529,7 +529,7 @@
     {
       "id": "haplotypes",
       "title": "Build local haplotypes",
-      "detail": "Join indels and SNVs within 15 bp; build single and read-supported edit haplotypes.",
+      "detail": "Join indels and SNVs within 15 bp; build single-edit and read-supported haplotypes.",
       "methods": [],
       "condition": "If indel clusters",
       "drops": "overlapping edit sets",
@@ -665,7 +665,7 @@
     {
       "id": "screen",
       "title": "Screen SNV calls",
-      "detail": "Omit below depth-based QUAL 5–20; flag mapping, strand, base-quality and balance failures.",
+      "detail": "Omit calls below depth-based QUAL 5–20; flag mapping, strand, base-quality and balance failures.",
       "methods": [
         "variant_filtering/confidence_threshold/posterior_quality_threshold",
         "variant_filtering/rule_filters/annotation_threshold_filters"
@@ -743,7 +743,7 @@
     {
       "id": "phase",
       "title": "Phase reads and recall SNVs",
-      "detail": "Link passing markers with GQ ≥20; use read block weights to recall SNVs and score haplotype pairs.",
+      "detail": "Link passing markers with GQ ≥20; weight reads within phase blocks to recall SNVs and score haplotype pairs.",
       "methods": [
         "phasing/phase_informed_calling/haplotype_tag_input"
       ],

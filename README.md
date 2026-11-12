@@ -22,15 +22,12 @@ Rank 2 of 16 in the variantcalling Software Ranking, feed of 2026-11-11.
 
 *Figure 1. How HaploPhase works. Steps of the default run in the benchmark, summarised by an LLM from the benchmarked source, each anchored to code lines. Tags name the ontology slot.*
 
-The tool decodes BGZF and BAM with its own inflate and BAI reader, reads the platform from the first @RG PL field, and processes chr20 in 1 Mb chunks across the worker threads.
-Unmapped, secondary, supplementary, duplicate and mapping-quality-0 reads are dropped.
-Candidates come from pileup bases, CIGAR indels, and soft-clipped Illumina ends re-anchored beyond the local repeat.
-Isolated SNVs are genotyped from per-base likelihoods that mix in mapping error with a diploid prior.
-Indel candidates are merged into clusters; each read is aligned by a pair-HMM to reference, single-candidate and read-supported combination haplotypes, with gap probabilities set by homopolymer and short-tandem-repeat context.
-The genotype is the best haplotype pair under allele priors that rise with the polymorphism rate of the repeat.
-For HiFi and ONT, per-repeat indel error rates are first fitted on the input by EM over a three-component binomial mixture, and confident heterozygous SNVs phase reads greedily so that errors spread over both haplotypes are not called.
-QUAL is the phred probability that the allele is absent, with a depth-dependent cutoff.
-Records are marked LowQual for mapping artifacts, strand bias and unreliable long-read homopolymer indels. run.sh retries without the optional stages if the first run fails.
+- For HiFi and ONT, first fit indel error rates for each repeat by EM over a three-component binomial mixture
+- Propose candidates from pileup bases, CIGAR indels and re-anchored soft-clipped Illumina read ends
+- Genotype isolated SNVs with per-base likelihoods that mix in mapping error and use a diploid prior
+- For HiFi and ONT, phase reads greedily using confident heterozygous SNVs
+- Score indel haplotypes by pair-HMM with repeat-dependent gap probabilities and allele priors
+- Retry without optional stages if the first run fails
 
 ## Design compared with established tools
 
