@@ -1,0 +1,28 @@
+{
+  "flow_has_accent_key": false,
+  "flow_stage_count": 14,
+  "flow_stage_titles": [
+    "Load reference and platform",
+    "Calibrate repeat errors",
+    "Filter chunk reads",
+    "Count and left-align alleles",
+    "Select variant candidates",
+    "Score isolated SNVs",
+    "Build local haplotypes",
+    "Call isolated SNV genotypes",
+    "Screen SNV calls",
+    "Phase reads and recall SNVs",
+    "Score read haplotypes",
+    "Call haplotype genotypes",
+    "Compose overlapping alleles",
+    "Sort and write variant records"
+  ],
+  "tool": "HaploPhase",
+  "category": "variantcalling",
+  "ontology_task": "variantcalling",
+  "feed_date": "2026-11-11",
+  "ontology_row_count": 27,
+  "tool_method_count": 14,
+  "ontology_outside_count": 0,
+  "ontology_alt": "HaploPhase ranks 2 of 16 in variantcalling (Combined 93.6, SOTA baseline 81.4). It uses 14 ontology methods; 0 are outside the reference library."
+}

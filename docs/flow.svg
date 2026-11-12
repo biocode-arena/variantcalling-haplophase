@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="1652" viewBox="0 0 480 1652" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, sans-serif" role="img" aria-labelledby="figure-title figure-description">
+<title id="figure-title">How HaploPhase works</title>
+<desc id="figure-description">HaploPhase, variantcalling: 14 stages of the default run, with code evidence.</desc>
+<rect x="0.5" y="0.5" width="479" height="1651" fill="#ffffff" stroke="#d5dde1" rx="8"/>
+<text x="16" y="29.4" font-size="15" fill="#202c3a" font-weight="600">HaploPhase</text>
+<text x="16" y="49.32" font-size="12" fill="#56657a">variantcalling · default run as benchmarked</text>
+<defs><marker id="arrow" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3 L0,6 Z" fill="#56657a"/></marker></defs>
+<path d="M240,204 V216 H124 V228" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,204 V216 H356 V228" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M124,350 V362 H240 V374" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M356,350 V362 H240 V374" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,463 V487" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,594 V606 H124 V618" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,594 V606 H356 V618" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M124,740 V752 H240 V764" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M356,740 V752 H240 V764" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,853 V877" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,966 V990" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1079 V1103" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1192 V1216" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1323 V1347" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1454 V1478" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1564 V1588" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M125,112 V136" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)" data-first-input="alignments"/>
+<path d="M355,112 V136" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)" data-first-input="reference"/>
+<g data-stage="load">
+<rect x="16" y="136" width="448" height="68" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="157.04" font-size="14" fill="#202c3a" font-weight="600">Load reference and platform</text>
+<text x="28" y="177.32" font-size="12" fill="#56657a">Read the BAM platform and chr20 reference; load a BAM index or</text>
+<text x="28" y="192.32" font-size="12" fill="#56657a">build one by scanning.</text>
+</g>
+<g data-stage="calibrate">
+<rect x="16" y="228" width="216" height="122" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="247.96" font-size="11" fill="#56657a" font-weight="600">If long reads</text>
+<text x="28" y="270.04" font-size="14" fill="#202c3a" font-weight="600">Calibrate repeat errors</text>
+<text x="28" y="290.32" font-size="12" fill="#56657a">Fit repeat-error mixtures with</text>
+<text x="28" y="305.32" font-size="12" fill="#56657a">60 EM rounds in up to 16</text>
+<text x="28" y="320.32" font-size="12" fill="#56657a">sampled 1 Mb chunks.</text>
+</g>
+<g data-stage="select_reads">
+<rect x="248" y="228" width="216" height="122" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="260" y="247.96" font-size="11" fill="#56657a" font-weight="600">Read and base quality</text>
+<text x="260" y="270.04" font-size="14" fill="#202c3a" font-weight="600">Filter chunk reads</text>
+<text x="260" y="290.32" font-size="12" fill="#56657a">Filter flags; MAPQ ≥1; cap</text>
+<text x="260" y="305.32" font-size="12" fill="#56657a">starts per 1,024 bp: 1,650 short</text>
+<text x="260" y="320.32" font-size="12" fill="#56657a">or 250 long reads.</text>
+<text x="260" y="334.96" font-size="11" fill="#56657a">Drops: MAPQ-0 reads</text>
+</g>
+<g data-stage="count">
+<rect x="16" y="374" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="393.96" font-size="11" fill="#56657a" font-weight="600">Representation and merging</text>
+<text x="28" y="416.04" font-size="14" fill="#202c3a" font-weight="600">Count and left-align alleles</text>
+<text x="28" y="436.32" font-size="12" fill="#56657a">Per 1 Mb chunk, left-align indels; add short-read clip events or</text>
+<text x="28" y="451.32" font-size="12" fill="#56657a">long-read indel consensus to CIGAR counts.</text>
+</g>
+<g data-stage="candidates">
+<rect x="16" y="487" width="448" height="107" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="506.96" font-size="11" fill="#56657a" font-weight="600">Candidate discovery</text>
+<text x="28" y="529.04" font-size="14" fill="#202c3a" font-weight="600">Select variant candidates</text>
+<text x="28" y="549.32" font-size="12" fill="#56657a">Require 2 supports; SNV/indel fractions: Illumina 0.10/0.06, HiFi</text>
+<text x="28" y="564.32" font-size="12" fill="#56657a">0.12/0.12, ONT 0.15/0.20.</text>
+<text x="28" y="578.96" font-size="11" fill="#56657a">Drops: indels &gt;150 bp; weak support</text>
+</g>
+<g data-stage="snv_likelihood">
+<rect x="16" y="618" width="216" height="122" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="637.96" font-size="11" fill="#56657a" font-weight="600">Read likelihood · If SNV sites</text>
+<text x="28" y="660.04" font-size="14" fill="#202c3a" font-weight="600">Score isolated SNVs</text>
+<text x="28" y="680.32" font-size="12" fill="#56657a">Mix base-quality substitution</text>
+<text x="28" y="695.32" font-size="12" fill="#56657a">probabilities with mapping error</text>
+<text x="28" y="710.32" font-size="12" fill="#56657a">for each diploid pair.</text>
+</g>
+<g data-stage="haplotypes">
+<rect x="248" y="618" width="216" height="122" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="260" y="637.96" font-size="11" fill="#56657a" font-weight="600">If indel clusters</text>
+<text x="260" y="660.04" font-size="14" fill="#202c3a" font-weight="600">Build local haplotypes</text>
+<text x="260" y="680.32" font-size="12" fill="#56657a">Join indels and SNVs within</text>
+<text x="260" y="695.32" font-size="12" fill="#56657a">15 bp; build single and</text>
+<text x="260" y="710.32" font-size="12" fill="#56657a">read-supported edit haplotypes.</text>
+<text x="260" y="724.96" font-size="11" fill="#56657a">Drops: overlapping edit sets</text>
+</g>
+<g data-stage="snv_genotype">
+<rect x="16" y="764" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="783.96" font-size="11" fill="#56657a" font-weight="600">Genotype model · If isolated SNVs</text>
+<text x="28" y="806.04" font-size="14" fill="#202c3a" font-weight="600">Call isolated SNV genotypes</text>
+<text x="28" y="826.32" font-size="12" fill="#56657a">Choose the diploid allele pair with maximum posterior; use SNV</text>
+<text x="28" y="841.32" font-size="12" fill="#56657a">heterozygosity 0.001.</text>
+</g>
+<g data-stage="screen">
+<rect x="16" y="877" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="896.96" font-size="11" fill="#56657a" font-weight="600">Variant filtering · If isolated SNVs</text>
+<text x="28" y="919.04" font-size="14" fill="#202c3a" font-weight="600">Screen SNV calls</text>
+<text x="28" y="939.32" font-size="12" fill="#56657a">Omit below depth-based QUAL 5–20; flag mapping, strand,</text>
+<text x="28" y="954.32" font-size="12" fill="#56657a">base-quality and balance failures.</text>
+</g>
+<g data-stage="phase">
+<rect x="16" y="990" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1009.96" font-size="11" fill="#56657a" font-weight="600">Phasing · If long reads have markers</text>
+<text x="28" y="1032.04" font-size="14" fill="#202c3a" font-weight="600">Phase reads and recall SNVs</text>
+<text x="28" y="1052.32" font-size="12" fill="#56657a">Link passing markers with GQ ≥20; use read block weights to recall</text>
+<text x="28" y="1067.32" font-size="12" fill="#56657a">SNVs and score haplotype pairs.</text>
+</g>
+<g data-stage="hap_likelihood">
+<rect x="16" y="1103" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1122.96" font-size="11" fill="#56657a" font-weight="600">Read likelihood · If indel clusters</text>
+<text x="28" y="1145.04" font-size="14" fill="#202c3a" font-weight="600">Score read haplotypes</text>
+<text x="28" y="1165.32" font-size="12" fill="#56657a">Forward pair HMM with repeat-dependent gaps; cap at 200 segments</text>
+<text x="28" y="1180.32" font-size="12" fill="#56657a">and estimate a 30-million-cell budget.</text>
+</g>
+<g data-stage="hap_genotype">
+<rect x="16" y="1216" width="448" height="107" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1235.96" font-size="11" fill="#56657a" font-weight="600">Genotype model · If indel clusters</text>
+<text x="28" y="1258.04" font-size="14" fill="#202c3a" font-weight="600">Call haplotype genotypes</text>
+<text x="28" y="1278.32" font-size="12" fill="#56657a">Choose the diploid haplotype pair by posterior; derive allele QUAL,</text>
+<text x="28" y="1293.32" font-size="12" fill="#56657a">then screen quality and read artifacts.</text>
+<text x="28" y="1307.96" font-size="11" fill="#56657a">Drops: calls below the QUAL threshold</text>
+</g>
+<g data-stage="compose">
+<rect x="16" y="1347" width="448" height="107" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1366.96" font-size="11" fill="#56657a" font-weight="600">Representation and merging · If clusters</text>
+<text x="28" y="1389.04" font-size="14" fill="#202c3a" font-weight="600">Compose overlapping alleles</text>
+<text x="28" y="1409.32" font-size="12" fill="#56657a">Combine edits with overlapping anchors into one record; index up to</text>
+<text x="28" y="1424.32" font-size="12" fill="#56657a">two alternate alleles in the genotype.</text>
+<text x="28" y="1438.96" font-size="11" fill="#56657a">Drops: reference-equivalent combinations</text>
+</g>
+<g data-stage="write">
+<rect x="16" y="1478" width="448" height="86" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="1499.04" font-size="14" fill="#202c3a" font-weight="600">Sort and write variant records</text>
+<text x="28" y="1519.32" font-size="12" fill="#56657a">Sort chr20 calls into one-sample VCF; use unphased GT and emit a</text>
+<text x="28" y="1534.32" font-size="12" fill="#56657a">reference placeholder if no calls remain.</text>
+<text x="28" y="1548.96" font-size="11" fill="#56657a">Drops: consecutive identical records</text>
+</g>
+<g data-input="alignments">
+<rect x="16" y="64" width="218" height="48" fill="#edf2f3" rx="6"/>
+<text x="125" y="84.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Aligned reads</text>
+<text x="125" y="101.96" font-size="11" fill="#56657a" text-anchor="middle">BAM</text>
+</g>
+<g data-input="reference">
+<rect x="246" y="64" width="218" height="48" fill="#edf2f3" rx="6"/>
+<text x="355" y="84.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Reference</text>
+<text x="355" y="101.96" font-size="11" fill="#56657a" text-anchor="middle">FASTA</text>
+</g>
+<g>
+<rect x="16" y="1588" width="448" height="48" fill="none" rx="6" stroke="#202c3a" stroke-width="1.5"/>
+<text x="240" y="1608.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Variant calls</text>
+<text x="240" y="1625.96" font-size="11" fill="#56657a" text-anchor="middle">VCF v4.2; GT:GQ:DP</text>
+</g>
+</svg>
